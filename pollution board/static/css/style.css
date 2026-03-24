@@ -1,0 +1,54 @@
+/* static/css/style.css */
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    background-color: #0b3d91 !important; /* Dark Blue */
+}
+
+.navbar-brand, .nav-link {
+    color: white !important;
+}
+
+.btn-primary {
+    background-color: #28a745; /* Green */
+    border-color: #28a745;
+}
+
+.btn-primary:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.card {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    background-color: #0b3d91;
+    color: white;
+    font-weight: bold;
+}
+
+/* Sidebar styling for dashboards */
+.sidebar {
+    min-height: calc(100vh - 56px);
+    background-color: white;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+    padding-top: 20px;
+}
+
+.sidebar .nav-link {
+    color: #333 !important;
+    padding: 10px 20px;
+    font-weight: 500;
+}
+
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+    background-color: #e9ecef;
+    color: #0b3d91 !important;
+    border-radius: 5px;
+}

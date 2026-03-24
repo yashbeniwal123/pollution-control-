@@ -1,0 +1,291 @@
+/* ===============================================
+   admin.css - Admin Module Styles
+   Smart Pollution Monitoring & Complaint Management
+   =============================================== */
+
+/* ---------- Google Font ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    background-color: #f0f2f5;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ---------- Navbar ---------- */
+.admin-navbar {
+    background: linear-gradient(135deg, #0b3d91 0%, #1565c0 100%) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    padding: 0.6rem 1rem;
+}
+
+.admin-navbar .navbar-brand {
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.3px;
+}
+
+/* ---------- Sidebar ---------- */
+.admin-sidebar {
+    min-height: calc(100vh - 60px);
+    background-color: #fff;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.06);
+    padding-top: 1rem;
+    border-right: 1px solid #e9ecef;
+}
+
+.admin-sidebar .nav-link {
+    color: #495057 !important;
+    padding: 0.7rem 1.2rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    margin: 2px 8px;
+    transition: all 0.2s ease;
+}
+
+.admin-sidebar .nav-link:hover {
+    background-color: #e8f0fe;
+    color: #0b3d91 !important;
+    transform: translateX(3px);
+}
+
+.admin-sidebar .nav-link.active {
+    background: linear-gradient(135deg, #0b3d91 0%, #1565c0 100%);
+    color: #fff !important;
+    box-shadow: 0 2px 8px rgba(11, 61, 145, 0.3);
+}
+
+.admin-sidebar .nav-link.active i {
+    color: #fff !important;
+}
+
+.admin-sidebar .nav-link i {
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+/* ---------- Main Content ---------- */
+.admin-main {
+    padding-bottom: 2rem;
+}
+
+/* ---------- Stat Cards ---------- */
+.stat-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card .card-body {
+    padding: 1.5rem;
+}
+
+.stat-card .stat-icon {
+    font-size: 2.2rem;
+    opacity: 0.85;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+/* Card color variants */
+.stat-card.card-industries {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+    color: white;
+}
+
+.stat-card.card-pending {
+    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+    color: #212529;
+}
+
+.stat-card.card-complaints {
+    background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);
+    color: white;
+}
+
+.stat-card.card-resolved {
+    background: linear-gradient(135deg, #198754 0%, #157347 100%);
+    color: white;
+}
+
+.stat-card.card-aqi {
+    background: linear-gradient(135deg, #dc3545 0%, #bb2d3b 100%);
+    color: white;
+}
+
+/* ---------- Data Cards / Panels ---------- */
+.data-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.data-card .card-header {
+    background: linear-gradient(135deg, #0b3d91 0%, #1565c0 100%);
+    color: white;
+    font-weight: 600;
+    padding: 0.8rem 1.2rem;
+    border-bottom: none;
+}
+
+/* ---------- Tables ---------- */
+.table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #495057;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table td {
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+/* ---------- Status Badges ---------- */
+.badge-pending {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge-approved {
+    background-color: #198754;
+    color: white;
+}
+
+.badge-rejected {
+    background-color: #dc3545;
+    color: white;
+}
+
+.badge-under-review {
+    background-color: #0dcaf0;
+    color: #212529;
+}
+
+.badge-resolved {
+    background-color: #198754;
+    color: white;
+}
+
+/* ---------- Chart Container ---------- */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+    padding: 1rem;
+}
+
+/* ---------- Forms ---------- */
+.admin-form .form-label {
+    font-weight: 500;
+    color: #495057;
+    font-size: 0.9rem;
+}
+
+.admin-form .form-control,
+.admin-form .form-select {
+    border-radius: 8px;
+    border: 1.5px solid #dee2e6;
+    padding: 0.6rem 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-form .form-control:focus,
+.admin-form .form-select:focus {
+    border-color: #0b3d91;
+    box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.15);
+}
+
+/* ---------- Buttons ---------- */
+.btn-admin-primary {
+    background: linear-gradient(135deg, #0b3d91 0%, #1565c0 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-admin-primary:hover {
+    background: linear-gradient(135deg, #093077 0%, #1258a8 100%);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(11, 61, 145, 0.3);
+}
+
+/* ---------- Pollution Data Cards ---------- */
+.pollution-stat {
+    text-align: center;
+    padding: 1rem;
+    border-radius: 10px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
+.pollution-stat .value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0b3d91;
+}
+
+.pollution-stat .label {
+    font-size: 0.8rem;
+    color: #6c757d;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ---------- Complaint Image Preview ---------- */
+.complaint-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.complaint-img:hover {
+    transform: scale(1.1);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .stat-card .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+}

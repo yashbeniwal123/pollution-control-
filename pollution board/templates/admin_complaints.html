@@ -1,0 +1,118 @@
+<!--
+  admin_complaints.html
+  Complaint Management - Shows all complaints with status update controls.
+  Extends admin_base.html for shared sidebar & navbar.
+-->
+{% extends "admin_base.html" %}
+
+{% block title %}Complaint Management{% endblock %}
+{% block page_title %}Complaint Management{% endblock %}
+
+{% block content %}
+
+<!-- ===== Complaints Table ===== -->
+<div class="card data-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-chat-left-text me-2"></i>All Citizen Complaints</span>
+        <span class="badge bg-light text-dark">{{ complaints|length }} Total</span>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Citizen Name</th>
+                        <th>Description</th>
+                        <th>Location</th>
+                        <th>Image</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cmp in complaints %}
+                    <tr>
+                        <td>#{{ cmp.complaint_id }}</td>
+                        <td>{{ cmp.citizen_name or 'Unknown' }}</td>
+                        <td>
+                            <!-- Truncated description with tooltip -->
+                            <span title="{{ cmp.description }}">
+                                {{ cmp.description[:50] }}{% if cmp.description|length > 50 %}...{% endif %}
+                            </span>
+                        </td>
+                        <td>{{ cmp.location or 'N/A' }}</td>
+                        <td>
+                            {% if cmp.image_path %}
+                            <img src="{{ url_for('static', filename=cmp.image_path) }}"
+                                alt="Complaint Image" class="complaint-img"
+                                data-bs-toggle="modal" data-bs-target="#imgModal{{ cmp.complaint_id }}">
+                            {% else %}
+                            <span class="text-muted">No Image</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if cmp.status == 'Pending' %}
+                            <span class="badge badge-pending">Pending</span>
+                            {% elif cmp.status == 'Under Review' %}
+                            <span class="badge badge-under-review">Under Review</span>
+                            {% elif cmp.status == 'Resolved' %}
+                            <span class="badge badge-resolved">Resolved</span>
+                            {% elif cmp.status == 'Rejected' %}
+                            <span class="badge badge-rejected">Rejected</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <!-- Status Update Dropdown -->
+                            <form action="/admin/update_complaint_status/{{ cmp.complaint_id }}"
+                                method="POST" class="d-inline">
+                                <select name="status" class="form-select form-select-sm d-inline-block"
+                                    style="width:140px;" onchange="this.form.submit()">
+                                    <option value="">Change...</option>
+                                    <option value="Pending" {% if cmp.status == 'Pending' %}selected{% endif %}>
+                                        Pending</option>
+                                    <option value="Under Review"
+                                        {% if cmp.status == 'Under Review' %}selected{% endif %}>Under Review
+                                    </option>
+                                    <option value="Resolved" {% if cmp.status == 'Resolved' %}selected{% endif %}>
+                                        Resolved</option>
+                                    <option value="Rejected" {% if cmp.status == 'Rejected' %}selected{% endif %}>
+                                        Rejected</option>
+                                </select>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <!-- Image Preview Modal -->
+                    {% if cmp.image_path %}
+                    <div class="modal fade" id="imgModal{{ cmp.complaint_id }}" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Complaint #{{ cmp.complaint_id }} - Image</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body text-center">
+                                    <img src="{{ url_for('static', filename=cmp.image_path) }}"
+                                        alt="Complaint Image" class="img-fluid rounded">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted p-4">
+                            <i class="bi bi-inbox" style="font-size:2rem;"></i>
+                            <p class="mt-2">No complaints filed yet.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

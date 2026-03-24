@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry Dashboard - Smart Pollution Monitoring</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" width="30" height="30"
+                    class="d-inline-block align-text-top me-2 rounded-circle">
+                Smart Pollution Monitoring System
+            </a>
+            <div class="d-flex text-white me-3 align-items-center">
+                <span class="me-3">Industry: {{ industry.name if industry else session['name'] }}</span>
+                <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/industry_dashboard">
+                                🏭 My Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                ✅ Compliance Status
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                📩 Notices
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 pt-4">
+                <div
+                    class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Industry Dashboard</h1>
+                    {% if industry %}
+                    <span
+                        class="badge bg-{{ 'success' if industry.status == 'Approved' else 'warning text-dark' }} fs-6">
+                        Status: {{ industry.status }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                <div class="row">
+                    <!-- Upload Data Form -->
+                    <div class="col-md-5 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                Upload Daily Pollution Data
+                            </div>
+                            <div class="card-body">
+                                {% if industry and industry.status == 'Approved' %}
+                                <form action="/industry_dashboard" method="POST">
+                                    <div class="mb-3">
+                                        <label class="form-label">Date</label>
+                                        <input type="date" class="form-control" name="date" required>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6 mb-3">
+                                            <label class="form-label">PM2.5</label>
+                                            <input type="number" step="0.01" class="form-control" name="pm25" required>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <label class="form-label">PM10</label>
+                                            <input type="number" step="0.01" class="form-control" name="pm10" required>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <label class="form-label">SO2</label>
+                                            <input type="number" step="0.01" class="form-control" name="so2">
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <label class="form-label">NOx</label>
+                                            <input type="number" step="0.01" class="form-control" name="nox">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">Submit Data</button>
+                                </form>
+                                {% else %}
+                                <div class="alert alert-warning">
+                                    Your industry account status is currently <strong>Pending</strong>. You can upload
+                                    pollution data once an administrator approves your account.
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History Table -->
+                    <div class="col-md-7 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                Recent Pollution Data Uploads
+                            </div>
+                            <div class="card-body p-0">
+                                <table class="table table-striped mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>PM2.5</th>
+                                            <th>PM10</th>
+                                            <th>AQI</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for row in history %}
+                                        <tr>
+                                            <td>{{ row.date }}</td>
+                                            <td>{{ row.PM2_5 }}</td>
+                                            <td>{{ row.PM10 }}</td>
+                                            <td>
+                                                <span
+                                                    class="badge bg-{{ 'danger' if row.AQI > 150 else 'warning' if row.AQI > 100 else 'success' }}">
+                                                    {{ row.AQI }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        {% else %}
+                                        <tr>
+                                            <td colspan="4" class="text-center text-muted p-3">No data uploaded yet</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

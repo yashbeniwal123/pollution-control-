@@ -1,0 +1,12 @@
+body{
+background-color:#F4F6F7;
+font-family: Arial;
+}
+
+.card{
+border-radius:10px;
+}
+
+.navbar{
+background-color:#2E7D32 !important;
+}

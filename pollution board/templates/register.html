@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Pollution Monitoring</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" width="30" height="30"
+                    class="d-inline-block align-text-top me-2 rounded-circle">
+                Smart Pollution Monitoring System
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                <div class="card">
+                    <div class="card-header text-center">
+                        <h4>Create an Account</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="registerForm" action="/register" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" name="name" required
+                                    placeholder="John Doe or Factory Name">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email address</label>
+                                <input type="email" class="form-control" name="email" required
+                                    placeholder="name@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" name="password" id="password" required
+                                    placeholder="Create a strong password">
+                                <div class="progress mt-2" style="height: 5px;">
+                                    <div id="password-strength-bar" class="progress-bar" role="progressbar"
+                                        style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                    </div>
+                                </div>
+                                <small id="password-strength-text" class="form-text text-muted">Enter a password to see
+                                    its strength</small>
+                                <div class="invalid-feedback" id="passwordError"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" name="confirm_password"
+                                    id="confirm_password" required placeholder="Confirm your password">
+                                <div class="invalid-feedback" id="confirmPasswordError"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Contact Number</label>
+                                <input type="text" class="form-control" name="contact"
+                                    placeholder="Enter contact number">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Role</label>
+                                <select class="form-select" name="role" id="role" required>
+                                    <option value="" disabled selected>Select your role</option>
+                                    <option value="Admin">Admin</option>
+                                    <option value="Industry">Industry</option>
+                                    <option value="Citizen">Citizen</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Register</button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <p>Already have an account? <a href="/login">Login here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const passwordInput = document.getElementById('password');
+        const strengthBar = document.getElementById('password-strength-bar');
+        const strengthText = document.getElementById('password-strength-text');
+
+        if (passwordInput && strengthBar && strengthText) {
+            passwordInput.addEventListener('input', function () {
+                const val = passwordInput.value;
+                let strength = 0;
+
+                if (val.length >= 8) strength += 25; // Length
+                if (val.match(/[a-z]+/)) strength += 25; // Lowercase
+                if (val.match(/[A-Z]+/)) strength += 25; // Uppercase
+                if (val.match(/[0-9]+/)) strength += 10; // Number
+                if (val.match(/[!@#$%^&*]+/)) strength += 15; // Special Char
+
+                strengthBar.style.width = strength + '%';
+                strengthBar.setAttribute('aria-valuenow', strength);
+                strengthBar.className = 'progress-bar'; // Reset classes
+
+                if (val.length === 0) {
+                    strengthText.textContent = 'Enter a password to see its strength';
+                    strengthText.className = 'form-text text-muted';
+                    strengthBar.style.width = '0%';
+                } else if (strength < 50) {
+                    strengthBar.classList.add('bg-danger');
+                    strengthText.textContent = 'Weak';
+                    strengthText.className = 'form-text text-danger';
+                } else if (strength < 75) {
+                    strengthBar.classList.add('bg-warning');
+                    strengthText.textContent = 'Fair';
+                    strengthText.className = 'form-text text-warning';
+                } else if (strength < 100) {
+                    strengthBar.classList.add('bg-info');
+                    strengthText.textContent = 'Good';
+                    strengthText.className = 'form-text text-info';
+                } else {
+                    strengthBar.classList.add('bg-success');
+                    strengthText.textContent = 'Strong';
+                    strengthText.className = 'form-text text-success fw-bold';
+                }
+            });
+        }
+
+        const registerForm = document.getElementById('registerForm');
+        if (registerForm) {
+            registerForm.addEventListener('submit', function (event) {
+                let valid = true;
+
+                // Clear previous errors
+                document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+                document.querySelectorAll('.invalid-feedback').forEach(el => el.textContent = '');
+
+                // Validate Password
+                const password = document.getElementById('password').value;
+                // Password must contain at least one uppercase letter, one lowercase letter, one number, one special character, and be at least 8 characters long.
+                const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$/;
+                if (!passwordRegex.test(password)) {
+                    const pwField = document.getElementById('password');
+                    pwField.classList.add('is-invalid');
+                    document.getElementById('passwordError').textContent = "Password must contain uppercase, lowercase, number and special character (min 8 chars).";
+                    valid = false;
+                }
+
+                // Validate Confirm Password
+                const confirmPassword = document.getElementById('confirm_password').value;
+                if (password !== confirmPassword) {
+                    const cpField = document.getElementById('confirm_password');
+                    cpField.classList.add('is-invalid');
+                    document.getElementById('confirmPasswordError').textContent = "Passwords do not match.";
+                    valid = false;
+                }
+
+                if (!valid) {
+                    event.preventDefault(); // Stop form submission
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

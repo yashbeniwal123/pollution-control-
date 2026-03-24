@@ -1,0 +1,194 @@
+<!--
+  pollution_dashboard.html
+  Pollution Monitoring Dashboard - Shows AQI data cards and Chart.js graphs.
+  Extends admin_base.html for shared sidebar & navbar.
+-->
+{% extends "admin_base.html" %}
+
+{% block title %}Pollution Monitoring{% endblock %}
+{% block page_title %}Pollution Monitoring{% endblock %}
+
+{% block extra_head %}
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+
+<!-- ===== Pollution Data Summary Cards ===== -->
+<div class="row mb-4 g-3">
+    <div class="col-md col-sm-6">
+        <div class="pollution-stat">
+            <div class="value">{{ avg_aqi }}</div>
+            <div class="label">AQI</div>
+        </div>
+    </div>
+    <div class="col-md col-sm-6">
+        <div class="pollution-stat">
+            <div class="value">{{ avg_pm25 }}</div>
+            <div class="label">PM2.5</div>
+        </div>
+    </div>
+    <div class="col-md col-sm-6">
+        <div class="pollution-stat">
+            <div class="value">{{ avg_pm10 }}</div>
+            <div class="label">PM10</div>
+        </div>
+    </div>
+    <div class="col-md col-sm-6">
+        <div class="pollution-stat">
+            <div class="value">{{ avg_co }}</div>
+            <div class="label">CO</div>
+        </div>
+    </div>
+    <div class="col-md col-sm-6">
+        <div class="pollution-stat">
+            <div class="value">{{ avg_o3 }}</div>
+            <div class="label">O3</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Charts Row ===== -->
+<div class="row g-3">
+
+    <!-- PM2.5 Trend Line Chart -->
+    <div class="col-md-6 mb-4">
+        <div class="card data-card">
+            <div class="card-header">
+                <i class="bi bi-graph-up me-2"></i>PM2.5 Trend
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="pm25Chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PM10 Trend Line Chart -->
+    <div class="col-md-6 mb-4">
+        <div class="card data-card">
+            <div class="card-header">
+                <i class="bi bi-graph-up me-2"></i>PM10 Trend
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="pm10Chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===== Data Table ===== -->
+<div class="card data-card mt-2">
+    <div class="card-header">
+        <i class="bi bi-table me-2"></i>Recent Pollution Data
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>AQI</th>
+                        <th>PM2.5</th>
+                        <th>PM10</th>
+                        <th>CO</th>
+                        <th>O3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in pollution_data %}
+                    <tr>
+                        <td>{{ row.date }}</td>
+                        <td>
+                            <strong>{{ row.AQI }}</strong>
+                        </td>
+                        <td>{{ row.PM2_5 }}</td>
+                        <td>{{ row.PM10 }}</td>
+                        <td>{{ row.CO or 'N/A' }}</td>
+                        <td>{{ row.O3 or 'N/A' }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted p-4">
+                            No pollution data available yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // ===== Chart.js: PM2.5 Trend Line Graph =====
+    const pm25Ctx = document.getElementById('pm25Chart').getContext('2d');
+    new Chart(pm25Ctx, {
+        type: 'line',
+        data: {
+            labels: {{ dates | tojson }},
+            datasets: [{
+                label: 'PM2.5 (µg/m³)',
+                data: {{ pm25_data | tojson }},
+                borderColor: '#6f42c1',
+                backgroundColor: 'rgba(111, 66, 193, 0.1)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 4,
+                pointBackgroundColor: '#6f42c1',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: true, position: 'top' }
+            },
+            scales: {
+                y: { beginAtZero: true, title: { display: true, text: 'Concentration' } },
+                x: { title: { display: true, text: 'Date' } }
+            }
+        }
+    });
+
+    // ===== Chart.js: PM10 Trend Line Graph =====
+    const pm10Ctx = document.getElementById('pm10Chart').getContext('2d');
+    new Chart(pm10Ctx, {
+        type: 'line',
+        data: {
+            labels: {{ dates | tojson }},
+            datasets: [{
+                label: 'PM10 (µg/m³)',
+                data: {{ pm10_data | tojson }},
+                borderColor: '#0d6efd',
+                backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 4,
+                pointBackgroundColor: '#0d6efd',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: true, position: 'top' }
+            },
+            scales: {
+                y: { beginAtZero: true, title: { display: true, text: 'Concentration' } },
+                x: { title: { display: true, text: 'Date' } }
+            }
+        }
+    });
+</script>
+{% endblock %}

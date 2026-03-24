@@ -1,0 +1,81 @@
+<!--
+  manage_industries.html
+  Industry Management - Shows all industries with approve/reject actions.
+  Extends admin_base.html for shared sidebar & navbar.
+-->
+{% extends "admin_base.html" %}
+
+{% block title %}Industry Management{% endblock %}
+{% block page_title %}Industry Management{% endblock %}
+
+{% block content %}
+
+<!-- ===== Industry Table ===== -->
+<div class="card data-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-building me-2"></i>All Registered Industries</span>
+        <span class="badge bg-light text-dark">{{ industries|length }} Total</span>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Industry ID</th>
+                        <th>Industry Name</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ind in industries %}
+                    <tr>
+                        <td>#{{ ind.industry_id }}</td>
+                        <td><strong>{{ ind.name }}</strong></td>
+                        <td>{{ ind.category }}</td>
+                        <td>{{ ind.location }}</td>
+                        <td>
+                            {% if ind.status == 'Pending' %}
+                            <span class="badge badge-pending">Pending</span>
+                            {% elif ind.status == 'Approved' %}
+                            <span class="badge badge-approved">Approved</span>
+                            {% elif ind.status == 'Rejected' %}
+                            <span class="badge badge-rejected">Rejected</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if ind.status == 'Pending' %}
+                            <!-- Approve Button -->
+                            <a href="/admin/approve_industry/{{ ind.industry_id }}"
+                                class="btn btn-sm btn-success me-1" title="Approve Industry">
+                                <i class="bi bi-check-circle me-1"></i>Approve
+                            </a>
+                            <!-- Reject Button -->
+                            <a href="/admin/reject_industry/{{ ind.industry_id }}"
+                                class="btn btn-sm btn-danger" title="Reject Industry">
+                                <i class="bi bi-x-circle me-1"></i>Reject
+                            </a>
+                            {% elif ind.status == 'Approved' %}
+                            <span class="text-success"><i class="bi bi-check-lg"></i> Approved</span>
+                            {% elif ind.status == 'Rejected' %}
+                            <span class="text-danger"><i class="bi bi-x-lg"></i> Rejected</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted p-4">
+                            <i class="bi bi-inbox" style="font-size:2rem;"></i>
+                            <p class="mt-2">No industries registered yet.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
